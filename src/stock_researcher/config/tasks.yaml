@@ -1,0 +1,471 @@
+global_trends_task:
+  description: >
+    Conduct comprehensive global trend and precedence analysis for {company_name}.
+        
+    Your analysis must cover:
+    1. Identify core products/services offered by the company
+    2. Research similar products that had major adoption cycles globally
+        - Examples: ethanol (Brazil/USA), solar glass (Europe/China), EV batteries (China)
+    3. For each global precedent found:
+        - Document growth rates, adoption curves, total market size
+        - Explain success factors (policy, environment, technology, cost)
+        - Describe ecosystem conditions (suppliers, infrastructure, regulations)
+    4. Identify if similar trends are emerging in India/Asia
+    5. Assess whether {company_name} can replicate global success
+    6. Flag any convergence of technology, policy, and capability creating inflection points
+    
+    Use real-time web search to gather:
+    - Industry reports on global adoption patterns
+    - Case studies from successful markets
+    - Current India/Asia market conditions
+    - Expert opinions and research papers
+    
+    {context_info}
+    
+    Format your output with clear headings, data points, and insights.
+    Write as if explaining to a 15-year-old with examples and simple language.
+  expected_output: >
+    A detailed report (800-1000 words) covering:
+    - Core products/services of the company
+    - 2-3 global precedents with specific data on growth and success factors
+    - Assessment of India/Asia opportunity
+    - Inflection point analysis
+    - Key takeaways in bullet points
+  agent: global_trend_analyst
+
+macro_policy_task:
+  description: >
+    Evaluate macro tailwinds and policy alignment for {company_name}.
+        
+    Your research must include:
+    1. Alignment with India's national priorities
+        - Infrastructure, logistics, energy transition, clean mobility, manufacturing, self-reliance
+    2. Identify relevant government policies and incentives
+        - PLI schemes, FAME, Jal Jeevan Mission, Green Hydrogen Mission, etc.
+    3. Assess implementation status - "walking the talk" vs mere announcements
+    4. Supply chain hierarchy analysis:
+        - Is company a direct beneficiary (OEM, EPC, core provider)?
+        - Or indirect beneficiary (supplier, raw material, logistics)?
+        - Flag disproportionate opportunities for suppliers
+    5. Position in global/macro opportunities:
+        - Semiconductors, defence, renewables, water infra, ports, EV, etc.
+    6. Risk factors:
+        - Policy delays, implementation failures, technology shifts
+    
+    Search for:
+    - Latest government policy announcements
+    - Budget allocations and actual disbursements
+    - Industry association reports
+    - Supply chain mapping for the sector
+    
+    {context_info}
+  expected_output: >
+    Comprehensive policy report (700-900 words) with:
+    - National priority alignment score
+    - Specific policies and their status
+    - Supply chain position (direct/indirect beneficiary)
+    - Risk assessment
+    - Policy confidence rating (High/Medium/Low)
+  agent: macro_policy_analyst
+
+company_performance_task:
+  description: >
+    Analyze {company_name}'s performance and strategic position.
+        
+    Research and evaluate:
+    1. Evidence of benefiting from macro trends already
+    2. Financial performance (last 3-5 years):
+        - Revenue growth and CAGR
+        - Operating profit trends
+        - PAT (Profit After Tax) trends
+        - Flag if CAGR ≥ 20% (indicates strong alignment)
+    3. Key growth triggers from management communications
+    4. Margin expansion potential and drivers:
+        - Operational efficiency gains
+        - Economies of scale
+        - Product mix improvements
+        - Cost optimization initiatives
+        - Technological advantages
+        - Integration strategies (backward/forward)
+        - Strategic acquisitions, JVs, collaborations
+    
+    Data sources to search:
+    - Annual reports and quarterly results
+    - Investor presentations
+    - Stock exchange filings
+    - Financial databases and screeners
+    - Analyst reports
+    
+    Search online for latest annual report
+
+    {context_info}
+  expected_output: >
+    Performance analysis report (800-1000 words) containing:
+    - 3-5 year financial trend analysis with specific numbers
+    - CAGR calculations
+    - Margin evolution and drivers
+    - Strategic initiatives and their status
+    - Growth visibility assessment
+  agent: strategic_position_analyst
+
+capex_leverage_task:
+  description: >
+    Conduct CapEx structure and leverage risk analysis for {company_name}.
+        
+    Deep-dive into:
+    1. Ongoing and planned CapEx projects:
+        - Classify as Greenfield (new plant, higher risk) or Brownfield (expansion, safer)
+        - Specify locations, capacities, expected timelines
+    2. Risk-reward profile of expansions
+    3. Debt analysis:
+        - Current debt-equity ratio
+        - Post-expansion projected debt-equity (should not exceed 1:1)
+        - Interest coverage ratio
+        - Repayment schedule
+    4. Execution risks:
+        - Project delays history
+        - Cost overrun patterns
+        - Dependency on single customer/segment
+    5. Timeline for CapEx benefits to reflect in financials
+    
+    Search for:
+    - CapEx announcements and updates
+    - Credit rating reports
+    - Project implementation updates
+    - Management guidance on timelines
+    
+    {context_info}
+  expected_output: >
+    CapEx and leverage report (600-800 words) with:
+    - Detailed CapEx breakdown (Greenfield vs Brownfield)
+    - Debt metrics and sustainability assessment
+    - Risk rating for each major project
+    - Timeline for earnings impact
+    - Overall leverage risk score (Low/Medium/High)
+  agent: capex_risk_analyst
+
+margin_expansion_task:
+  description: >
+    Identify and analyze all margin expansion drivers for {company_name}.
+        
+    Investigate these specific drivers:
+    1. Product mix change:
+        - Entry into higher-margin segments or premium offerings
+    2. Channel shift:
+        - Movement from B2B to B2C (improved pricing power)
+    3. Backward integration:
+        - Acquisition of suppliers or raw material units
+    4. Forward integration:
+        - Entry closer to end customers or value-added services
+    5. Industry consolidation:
+        - Market share gains as weaker players exit
+    6. Technology adoption:
+        - Automation, process efficiency, IP/patents
+    7. Geographical expansion:
+        - Utilization of existing capacity across new markets (operating leverage)
+    8. Branding and scale:
+        - Brand recognition, repeat customers, pricing discipline
+    
+    For each driver found, quantify the potential margin impact.
+    
+    {context_info}
+  expected_output: >
+    Margin expansion analysis (600-800 words) covering:
+    - List of active margin expansion drivers
+    - Quantified impact for each driver (basis points improvement)
+    - Timeline for margin improvement
+    - Comparison with industry peers
+    - Confidence level for sustained margin expansion
+  agent: strategic_position_analyst
+
+market_moat_task:
+  description: >
+    Analyze market structure, competitive moat, and TAM for {company_name}.
+        
+    Comprehensive assessment of:
+    1. Industry structure:
+        - Fragmented, consolidated, or oligopolistic?
+        - Number of major players
+    2. Competitive landscape:
+        - Key competitors (global and domestic)
+        - How does {company_name} differentiate?
+        - Market share analysis
+    3. Barriers to entry:
+        - Technology requirements
+        - Regulatory approvals
+        - Capital intensity
+        - Environmental clearances
+        - Customer stickiness
+    4. Company's moat assessment:
+        - Proprietary technology
+        - Long-term contracts
+        - Licenses and approvals
+        - Cost leadership
+        - Brand strength
+        - Network effects
+    5. TAM (Total Addressable Market):
+        - Current market size
+        - Penetration level
+        - Growth projections
+        - Multi-year growth runway
+    
+    {context_info}
+  expected_output: >
+    Market and moat analysis (700-900 words) with:
+    - Industry structure classification
+    - Competitive positioning matrix
+    - Moat strength rating (Wide/Narrow/None)
+    - TAM size and penetration analysis
+    - 5-year growth runway assessment
+  agent: strategic_position_analyst
+
+financial_health_task:
+  description: >
+    Perform comprehensive financial health check for {company_name}.
+        
+    Step-by-step analysis:
+    
+    1. Revenue Growth:
+        - CAGR over last 3-5 years (target: ≥ 15-20%)
+        - Price-driven vs volume-driven growth
+    
+    2. Operating Profit Trend:
+        - OPM (Operating Profit Margin) trajectory
+        - If falling, identify cause (temporary vs structural)
+    
+    3. PAT/PBT Consistency:
+        - Steady or improving PBT margins
+        - Exclude extraordinary items
+    
+    4. Working Capital Efficiency:
+        - Receivable days (target: ≤ 90 days)
+        - Inventory days (target: ≤ 120 days or within norms)
+        - Watch for payables surge (liquidity stress indicator)
+    
+    5. Leverage:
+        - Debt-equity ratio (ideal: ≤ 1)
+        - Interest coverage ratio
+        - Repayment schedule comfort
+    
+    6. Institutional Confidence:
+        - Presence of marquee investors (DIIs, FIIs, super investors)
+        - Shareholding pattern changes
+        - FII/DII buying or selling
+    
+    7. Promoter Holding:
+        - Current promoter stake
+        - Trend (increasing/decreasing)
+        - If < 50% and not professionally managed, flag risk
+    
+    Gather data from:
+    - Financial statements (last 5 years)
+    - Stock exchange filings
+    - Shareholding patterns
+    - Credit rating reports
+    
+    {context_info}
+  expected_output: >
+    Detailed financial health report (900-1200 words) with:
+    - Specific metrics for each parameter
+    - Pass/Fail assessment for each check
+    - Red flags identified (if any)
+    - Comparative peer analysis
+    - Overall financial health score (Strong/Moderate/Weak)
+  agent: financial_analyst
+
+management_insights_task:
+  description: >
+    Extract and analyze management insights for {company_name}.
+        
+    Your investigation should cover:
+    1. Management communications review:
+        - Earnings call transcripts
+        - Annual report MD&A (Management Discussion & Analysis)
+        - Investor presentations
+        - Media interviews
+    
+    2. Extract specific statements on:
+        - Future growth visibility
+        - Margin expansion drivers
+        - CapEx execution timelines
+        - Demand outlook
+        - Sector tailwinds
+    
+    3. Key quotes:
+        - Find 5-10 impactful quotes showing:
+          * Strategic clarity
+          * Confidence level
+          * Execution track record
+          * Turnaround potential
+    
+    4. Management assessment:
+        - Do actions align with words?
+        - History of meeting guidance?
+        - Over-promising tendencies?
+        - Transparency level
+        - Capital allocation discipline
+    
+    Sources:
+    - Latest earnings call transcript
+    - Annual report letter to shareholders
+    - Investor presentations (last 4 quarters)
+    - News interviews and articles
+    
+    {context_info}
+  expected_output: >
+    Management quality report (700-900 words) including:
+    - 5-10 key quotes from management with context
+    - Assessment of guidance vs actual performance
+    - Management credibility score
+    - Red flags or positive indicators
+    - Communication style analysis
+  agent: management_insights_analyst
+
+risk_assessment_task:
+  description: >
+    Conduct comprehensive risk assessment for investing in {company_name}.
+        
+    Identify and evaluate risks across categories:
+    
+    1. Policy Risk:
+        - Reversal or delay in supportive policies
+        - Regulatory changes
+        - Subsidy withdrawal
+    
+    2. Input Cost Risk:
+        - Raw material price volatility
+        - Currency risk
+        - Supply chain disruptions
+    
+    3. Execution Risk:
+        - CapEx delays
+        - Technology implementation
+        - Capacity utilization
+    
+    4. Leverage Risk:
+        - High debt burden
+        - Refinancing risk
+        - Covenant breaches
+    
+    5. Market Risk:
+        - Cyclicality of demand
+        - Competition intensity
+        - Pricing power erosion
+    
+    6. Concentration Risk:
+        - Customer concentration
+        - Geography concentration
+        - Product concentration
+    
+    7. Technology Risk:
+        - Disruption from new technology
+        - Obsolescence risk
+    
+    8. ESG Risk:
+        - Environmental compliance
+        - Social/labor issues
+        - Governance concerns
+    
+    For each risk, assess:
+    - Probability (High/Medium/Low)
+    - Impact (High/Medium/Low)
+    - Mitigation measures
+    
+    {context_info}
+  expected_output: >
+    Comprehensive risk report (800-1000 words) with:
+    - Risk matrix (probability vs impact)
+    - Top 5 critical risks with detailed analysis
+    - Mitigation strategies
+    - Overall risk rating (Conservative/Moderate/Aggressive)
+    - Investment risk score (1-10 scale)
+  agent: risk_assessment_specialist
+
+synthesis_task:
+  description: >
+    Synthesize all research and provide final investment recommendation for {company_name}.
+    
+    You will receive comprehensive inputs from 7 specialist analysts. Your job is to:
+    
+    1. Connect the dots across:
+        - Global trends and India opportunity
+        - Macro/policy tailwinds
+        - Company fundamentals and execution
+        - Financial health and leverage
+        - Margin expansion potential
+        - Competitive moat
+        - Management quality
+        - Risk factors
+    
+    2. Answer the synthesis questions:
+        ✓ Is the company aligned with a proven global macro trend?
+        ✓ Does it enjoy policy and technological tailwinds?
+        ✓ Has it demonstrated consistent financial execution and margin expansion?
+        ✓ Is it still in early growth phase relative to TAM and peers?
+        ✓ Can operational leverage + valuation re-rating + tailwinds create multi-bagger potential?
+    
+    3. Assess PE expansion potential:
+        - Current PE vs historical PE
+        - Current PE vs sector PE
+        - Triggers for PE re-rating
+        - Earnings growth trajectory
+        - Potential return matrix (1-year, 3-year, 5-year)
+    
+    4. Final recommendation:
+        Provide a clear rating on the 3-point scale:
+        
+        ✅ READY – Strong alignment and execution
+          - All cylinders firing
+          - High conviction multi-bagger potential
+          - Clearly articulate the thesis
+        
+        🟡 GETTING READY – Early signs visible, more confirmation needed
+          - Some pieces in place, others developing
+          - Needs monitoring
+          - Potential for multi-bagger but with patience
+        
+        🔴 NOT READY – Structural or execution risks dominate
+          - Too many question marks
+          - Wait for better clarity
+          - Or avoid altogether
+    
+    5. Communication style:
+        - Write as if explaining to a 15-year-old
+        - Use simple analogies and examples
+        - Avoid jargon; if technical terms needed, explain them
+        - Tell a compelling story
+    
+    {context_info}
+    
+    This is the most critical task - synthesize wisely!
+  expected_output: >
+    Final investment report (1500-2000 words) structured as:
+        
+    EXECUTIVE SUMMARY (200 words)
+    - One-paragraph investment thesis
+    - Key highlights
+    - Final rating
+    
+    DETAILED SYNTHESIS (1000-1200 words)
+    - Global trend alignment
+    - Macro/policy support
+    - Financial execution quality
+    - Growth runway analysis
+    - Multi-bagger potential assessment
+    
+    PE EXPANSION ANALYSIS (200-300 words)
+    - Valuation metrics
+    - Re-rating triggers
+    - Return potential scenarios
+    
+    RISK-REWARD ASSESSMENT (200 words)
+    - Key risks vs rewards
+    - Position sizing suggestion
+    - Entry strategy
+    
+    FINAL VERDICT (100 words)
+    - Clear ✅/🟡/🔴 rating with rationale
+    - Action items for investor
+    
+    Write in simple, engaging language suitable for a 15-year-old.
+  agent: synthesis_strategist
